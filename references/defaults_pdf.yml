@@ -1,0 +1,67 @@
+data-dir: R:\Pandoc\UserData
+
+resource-path:
+  - .
+  - assets
+  - R:\Pandoc\UserData
+
+include-in-header:
+  - preamble2.tex
+
+# 入出力設定
+from: markdown+hard_line_breaks+fenced_divs+bracketed_spans
+to: pdf
+
+pdf-engine: R:\texlive\2025\bin\windows\lualatex.exe
+pdf-engine-opts:
+- "-shell-escape"
+
+template: eisvogel2.5
+#template: default
+#template: mydefault
+
+# diagram.lua: Mermaid の図を画像にする（mermaid-filter の代わり）
+filters:
+  - media-filter.lua
+  - diagram.lua
+  - pagebreak.lua
+  - R:\Python\Lib\site-packages\pandoc_plantuml_filter.py
+  - number-sections.lua
+  - table-borders-padded17.lua
+  - pandoc-latex-environment
+
+listings: true
+
+# 表の列幅を極端に短くすることにより、表の区切り行で列幅を決めるようにしている
+columns: 20
+
+variables:
+  indent: true
+  documentclass: ltjsarticle
+  #documentclass: ltjarticle
+  #luatexjapresetoptions: ms
+  luatexjapresetoptions: haranoaji
+  #luatexjapresetoptions: sourcehan
+  #luatexjapresetoptions: MEIRYO
+  CJKmainfont: HaranoAjiGothic
+  #CJKmainfont: MEIRYO
+  #CJKmonofont: Ricty ShinDiminished
+  fontsize: 11pt
+  linestretch: 1.3
+  caption-justification: centering
+  geometry:
+    - a4paper
+    - left=2cm
+    - right=2cm
+    - top=2cm
+    - bottom=3cm
+  
+metadata:
+  target: book
+  # diagram.lua が使う Mermaid CLI（Windows では .cmd をフルパスで指定する）
+  diagram:
+    engine:
+      mermaid:
+        execpath: R:\nodejs\mmdc.cmd
+
+# --pdf-engine=R:\texlive\2024\bin\windows\lualatex.exe -V documentclass=ltjsarticle -V luatexjapresetoptions=ms

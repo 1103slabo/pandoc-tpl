@@ -1,0 +1,73 @@
+% カラーボックス環境の定義
+\usepackage{tcolorbox}
+
+\newtcolorbox{info-box}{
+  colback=cyan!5!white,
+  arc=0pt,
+  outer arc=0pt,
+  colframe=cyan!60!black
+}
+
+\newtcolorbox{warning-box}{
+  colback=orange!5!white,
+  arc=0pt,
+  outer arc=0pt,
+  colframe=orange!80!black
+}
+
+\newtcolorbox{error-box}{
+  colback=red!5!white,
+  arc=0pt,
+  outer arc=0pt,
+  colframe=red!75!black
+}
+
+% 段落の字下げ設定
+\usepackage{indentfirst}
+
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{calc}
+
+\usepackage{xcolor}
+    \addtokomafont{section}{\LARGE\color[HTML]{435488}}
+    \addtokomafont{subsection}{\Large\color{black}}
+    \addtokomafont{subsubsection}{\large\color{black}}
+
+% コードブロック背景を白に変更（枠線・行番号は維持）
+\definecolor{listing-background}{HTML}{FFFFFF}
+
+\AtBeginDocument{
+    \lstset{backgroundcolor=\color{white}}  % コードブロックの背景色を白にする
+    \lstset{commentstyle=\color{black}}     % コメントの文字色を黒に
+    \renewcommand{\tablename}{図}           % 表のキャプションを図から始める
+}
+
+% かけるの記号が、haranoajiフォントにならない問題の解消
+\usepackage{luatexja}
+% 「×」(U+00D7)を独自の文字範囲100番として定義
+\ltjdefcharrange{100}{"D7}
+% 範囲100番をJAchar(和文文字)として扱うよう追加(1〜9番の既定分類はそのまま維持)
+\ltjsetparameter{jacharrange={-1,+2,+3,-4,-5,+6,+7,-8,+9,+100}}
+
+% --- 見出し2に枠を付ける ---
+\definecolor{h2frame}{HTML}{435488}   % 枠の色（章見出しと同じ紺）
+\definecolor{h2back}{HTML}{EEF1F8}    % 背景色（薄い青）
+
+\makeatletter
+\AtBeginDocument{%
+  \renewcommand{\sectionlinesformat}[4]{%
+    \ifstr{#1}{subsection}{%
+      \begin{tcolorbox}[
+        colframe=h2frame, colback=h2back,
+        boxrule=0.8pt, arc=2pt,
+        left=6pt, right=6pt, top=4pt, bottom=4pt]
+        \@hangfrom{\hskip #2#3}{#4}%
+      \end{tcolorbox}%
+    }{%
+      \@hangfrom{\hskip #2#3}{#4}%
+    }%
+  }%
+}
+\makeatother

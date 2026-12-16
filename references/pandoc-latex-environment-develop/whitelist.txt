@@ -1,0 +1,6 @@
+cov
+pylint
+unsubscriptable
+toplevel
+fontsize
+noinspection
