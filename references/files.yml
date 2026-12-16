@@ -1,0 +1,39 @@
+# writer: may be used instead of to:
+
+#-o
+output-file: ../text/pdf/Java講座カラードット絵作成.pdf
+
+input-files:
+  - 00_TextYaml.md
+  - dot-0.md
+  - dot-1.md
+  - dot-2.md
+  - dot-3.md
+  - dot-4.md
+  - dot-5.md
+  - dot-6.md
+  - dot-7.md
+  - dot-8.md
+
+
+# #-o
+# output-file: ../text/pdf/Java講座2026継承.pdf
+
+# input-files:
+#   - 00_TextYaml.md
+#   - extends-0.md
+#   - extends-1.md
+#   - extends-2.md
+#   - extends-3.md
+
+
+# output-file: Java講座2026第一章.pdf
+
+# input-files:
+#   - 00_TextYaml.md
+#   - 1-0_introduction.md
+#   - 1-1_what-is-programming.md
+#   - 1-2_what-is-java.md
+#   - 1-3_Java-setup-guide.md
+#   - 1-4_Java-create-project-guide.md
+#   - 1-5_java-minimal-syntax.md
